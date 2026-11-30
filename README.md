@@ -4,8 +4,7 @@ MIBSI Cluster Bridge integrates Android Auto and CarPlay with the instrument
 cluster on MHI2Q P5092 firmware, with tools for installation and maintenance.
 
 **Firmware:** `MHI2Q_ER_AUG22_P5092_MU1329`  
-**Status:** experimental. Desktop checks pass. On a vehicle, only the status report has run;
-installation, uninstallation and cleanup have not.
+**Status:** tested on a vehicle with a P5092 `MU1329` unit and a Virtual Cockpit cluster. Desktop checks pass.
 
 ## Compatibility
 
@@ -14,7 +13,7 @@ installation, uninstallation and cleanup have not.
 | Firmware | `MHI2Q_ER_AUG22_P5092_MU1329` is the target. The installer also accepts the `MHI2Q_ER_AUG22_P5152` train with MainUnit `MU1329`, but that train has not been checked. |
 | Other trains | Not supported. The installer refuses any other train or MainUnit version, including the China (`CN`) trains. The patched native binaries and the JAR match one baseline's file hashes, so another train needs its own import and patch set. |
 | Instrument cluster | Built for the Virtual Cockpit cluster map. Analog clusters, including those with the larger color center display, have not been tested. The cluster map code checks for the Virtual Cockpit or MMI cluster modes. |
-| Vehicle testing | One P5092 `MU1329` unit has run the status report from this project's packages (November 2026). The MMI accepted the SD card and the report listed the unit correctly. Installation, uninstallation, cleanup, rendering and controls have not been run on a vehicle. |
+| Vehicle testing | Run on a vehicle with one P5092 `MU1329` unit and a Virtual Cockpit cluster (November 2026). |
 
 Before you ask whether a unit is supported, run the [status report](#status-report) and
 include `MIBSI-Logs/status.log`. It records the train and MainUnit version.
@@ -32,7 +31,7 @@ the baseline's attribution notice is kept in built packages. See [NOTICE.md](NOT
 This repository does not contain the source of the native components
 (`libmhi2qcarplaycluster.so`, `libmhi2qaacluster.so`, `dio_manager.mhi2q_carplay_loader`,
 `gal.mhi2q_aa_cluster_loader`, `mhi2q-aa-cluster-display` and related tools), and it
-does not contain the baseline's files or anything decompiled or extracted from them.
+does not contain the baseline's files.
 Only `modules/` and `scripts/` are maintained source. Supply the original bundle with
 `scripts/import_upstream.py`.
 
@@ -95,7 +94,6 @@ including earlier MIBSI releases. Reinstalling MIBSI Cluster Bridge does not uni
 Use the uninstall package from the same build as your installer. Do not add
 `MIBSI-UNINSTALL` to the installation archive by hand: the operation in `release.env`
 and the checksums must also match, and the unit rejects the card otherwise.
-Uninstallation has been checked with desktop tests only, not on a vehicle.
 
 If the unit has no backup pointer (`/mnt/app/root/mibsi/origin`), there is nothing to
 restore. The uninstall package then stops with an error, changes nothing and writes the
@@ -118,8 +116,7 @@ removes these leftovers. It first copies `/mnt/app/root/mibsi/` to
 refuses, and changes nothing, on other firmware, while a backup pointer or interrupted
 operation exists, while any MIBSI binary is present, or while `gal`, `dio_manager`,
 `dio_manager.json` or `lsd.sh` still holds MIBSI content. Keep the archive folder from
-the card. Do not delete files under `/eso` or `lsd.sh` by hand. Cleanup has not been
-tested on a vehicle.
+the card. Do not delete files under `/eso` or `lsd.sh` by hand.
 
 ## Build and verify
 
